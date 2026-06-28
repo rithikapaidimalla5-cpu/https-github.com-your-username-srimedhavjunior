@@ -13,19 +13,19 @@ The result keeps everything from the DBMS project untouched and replaces its
 
 ## What you get
 
-| URL | What it is | Source |
-|---|---|---|
-| `/` | Home (with Book-a-Visit inquiry form) | DBMS |
-| `/courses`, `/gallery` | Standard site pages | DBMS |
-| `/admin` | Admin dashboard | DBMS |
-| `/admin/login` | Admin login | DBMS |
-| `/admin/inquiries` | Inquiry management (DB-backed) | DBMS |
-| `/admin/reset-password` | Password reset | DBMS |
-| `/careerhub` | Figurine carousel — tap a figurine to explore | CareerHub |
-| `/careerhub/medscape` | Doctor — NEET / EAMCET / BITSAT / CUET / etc. | CareerHub |
-| `/careerhub/cinematic` | Engineer — JEE / EAMCET / BITSAT / NDA / etc. | CareerHub |
-| `/careerhub/sky` | Chartered Accountant — scroll-driven journey | CareerHub |
-| `/careerhub/lawyer` | Lawyer — CLAT / AILET / LAWCETs / CUET | CareerHub |
+| URL                     | What it is                                    | Source    |
+| ----------------------- | --------------------------------------------- | --------- |
+| `/`                     | Home (with Book-a-Visit inquiry form)         | DBMS      |
+| `/courses`, `/gallery`  | Standard site pages                           | DBMS      |
+| `/admin`                | Admin dashboard                               | DBMS      |
+| `/admin/login`          | Admin login                                   | DBMS      |
+| `/admin/inquiries`      | Inquiry management (DB-backed)                | DBMS      |
+| `/admin/reset-password` | Password reset                                | DBMS      |
+| `/careerhub`            | Figurine carousel — tap a figurine to explore | CareerHub |
+| `/careerhub/medscape`   | Doctor — NEET / EAMCET / BITSAT / CUET / etc. | CareerHub |
+| `/careerhub/cinematic`  | Engineer — JEE / EAMCET / BITSAT / NDA / etc. | CareerHub |
+| `/careerhub/sky`        | Chartered Accountant — scroll-driven journey  | CareerHub |
+| `/careerhub/lawyer`     | Lawyer — CLAT / AILET / LAWCETs / CUET        | CareerHub |
 
 Each CareerHub sub-page has a "← CareerHub" back link to the carousel.
 The carousel has a "← Back to Sri Medha V" link to the main site home.

@@ -9,157 +9,171 @@ import ca4 from "@/assets/sky/ca4.png";
 import ca5 from "@/assets/sky/ca5.png";
 import ca6 from "@/assets/sky/ca6.png";
 export const Route = createFileRoute("/careerhub_/sky")({
-    head: () => ({
-        meta: [
-            { title: "Chartered Accountant — Fly Towards Your Dream Career | CareerHub" },
-            { name: "description", content: "Begin your CA journey and soar towards your dream career with Sri Medha V." },
-            { property: "og:title", content: "Fly Towards Your Dream Career" },
-            { property: "og:description", content: "Begin your CA journey and soar towards your dream career with Sri Medha V." },
-        ],
-    }),
-    component: Index,
+  head: () => ({
+    meta: [
+      { title: "Chartered Accountant — Fly Towards Your Dream Career | CareerHub" },
+      {
+        name: "description",
+        content: "Begin your CA journey and soar towards your dream career with Sri Medha V.",
+      },
+      { property: "og:title", content: "Fly Towards Your Dream Career" },
+      {
+        property: "og:description",
+        content: "Begin your CA journey and soar towards your dream career with Sri Medha V.",
+      },
+    ],
+  }),
+  component: Index,
 });
 const TESTIMONIALS = [
-    {
-        stage: "Class 11 & 12 at Sri Medha V",
-        heading: "Start Your CA Journey Early",
-        desc: "Begin your CA Foundation preparation alongside Intermediate at Sri Medha V Junior College with expert guidance, structured learning, and a career-focused curriculum.",
-        image: ca1,
-    },
-    {
-        stage: "CA Foundation",
-        heading: "Build a Strong Foundation",
-        desc: "Develop a solid understanding of Accounting, Business Laws, Economics, and Mathematics while preparing for the CA Foundation examination.",
-        image: ca2,
-    },
-    {
-        stage: "CA Intermediate",
-        heading: "Advance Towards Your Goal",
-        desc: "Strengthen your expertise in taxation, auditing, financial management, and corporate laws as you progress to the next level.",
-        image: ca3,
-    },
-    {
-        stage: "Articleship Training",
-        heading: "Learn Through Practical Experience",
-        desc: "Gain hands-on exposure to auditing, taxation, compliance, and professional practices under experienced Chartered Accountants.",
-        image: ca4,
-    },
-    {
-        stage: "CA Final",
-        heading: "Prepare for Professional Excellence",
-        desc: "Master advanced concepts and develop the skills required to successfully clear the CA Final examination.",
-        image: ca5,
-    },
-    {
-        stage: "Become a Chartered Accountant",
-        heading: "Achieve Your Dream Career",
-        desc: "Join the ranks of respected finance professionals and unlock opportunities in auditing, taxation, consulting, finance, and entrepreneurship.",
-        image: ca6,
-    },
+  {
+    stage: "Class 11 & 12 at Sri Medha V",
+    heading: "Start Your CA Journey Early",
+    desc: "Begin your CA Foundation preparation alongside Intermediate at Sri Medha V Junior College with expert guidance, structured learning, and a career-focused curriculum.",
+    image: ca1,
+  },
+  {
+    stage: "CA Foundation",
+    heading: "Build a Strong Foundation",
+    desc: "Develop a solid understanding of Accounting, Business Laws, Economics, and Mathematics while preparing for the CA Foundation examination.",
+    image: ca2,
+  },
+  {
+    stage: "CA Intermediate",
+    heading: "Advance Towards Your Goal",
+    desc: "Strengthen your expertise in taxation, auditing, financial management, and corporate laws as you progress to the next level.",
+    image: ca3,
+  },
+  {
+    stage: "Articleship Training",
+    heading: "Learn Through Practical Experience",
+    desc: "Gain hands-on exposure to auditing, taxation, compliance, and professional practices under experienced Chartered Accountants.",
+    image: ca4,
+  },
+  {
+    stage: "CA Final",
+    heading: "Prepare for Professional Excellence",
+    desc: "Master advanced concepts and develop the skills required to successfully clear the CA Final examination.",
+    image: ca5,
+  },
+  {
+    stage: "Become a Chartered Accountant",
+    heading: "Achieve Your Dream Career",
+    desc: "Join the ranks of respected finance professionals and unlock opportunities in auditing, taxation, consulting, finance, and entrepreneurship.",
+    image: ca6,
+  },
 ];
 const SCROLL_RANGE = 720;
 function lerp(a, b, t) {
-    return a + (b - a) * t;
+  return a + (b - a) * t;
 }
 function Index() {
-    const navigate = useNavigate();
-    const [progress, setProgress] = useState(0);
-    const [active, setActive] = useState(0);
-    const scrollY = useRef(0);
-    const smoothed = useRef(0);
-    const rafId = useRef(null);
-    // Lock body scrolling while this route is mounted (sky uses custom wheel scrolling)
-    useEffect(() => {
-        const prevHtml = document.documentElement.style.overflow;
-        const prevBody = document.body.style.overflow;
-        document.documentElement.style.overflow = "hidden";
-        document.body.style.overflow = "hidden";
-        return () => {
-            document.documentElement.style.overflow = prevHtml;
-            document.body.style.overflow = prevBody;
-        };
-    }, []);
-    useEffect(() => {
-        const tick = () => {
-            smoothed.current += (scrollY.current - smoothed.current) * 0.2;
-            const next = smoothed.current / SCROLL_RANGE;
-            setProgress((prev) => (Math.abs(prev - next) > 0.0005 ? next : prev));
-            rafId.current = requestAnimationFrame(tick);
-        };
-        rafId.current = requestAnimationFrame(tick);
-        const onWheel = (e) => {
-            const newScrollY = Math.max(0, Math.min(SCROLL_RANGE, scrollY.current + e.deltaY * 2.4));
-            if (newScrollY !== scrollY.current) {
-                e.preventDefault();
-                scrollY.current = newScrollY;
-            }
-        };
-        let touchStart = 0;
-        let touchStartX = 0;
-        let touchStartY = 0;
-        const onTouchStart = (e) => {
-            touchStart = e.touches[0].clientY;
-            touchStartX = e.touches[0].clientX;
-            touchStartY = e.touches[0].clientY;
-        };
-        const onTouchMove = (e) => {
-            const dy = touchStart - e.touches[0].clientY;
-            touchStart = e.touches[0].clientY;
-            scrollY.current = Math.max(0, Math.min(SCROLL_RANGE, scrollY.current + dy * 3.4));
-        };
-        const onTouchEnd = (e) => {
-            const dX = e.changedTouches[0].clientX - touchStartX;
-            const dY = e.changedTouches[0].clientY - touchStartY;
-            if (Math.abs(dX) > 60 && Math.abs(dX) > Math.abs(dY)) {
-                navigate({ to: "/careerhub" });
-            }
-        };
-        window.addEventListener("wheel", onWheel, { passive: false });
-        window.addEventListener("touchstart", onTouchStart, { passive: true });
-        window.addEventListener("touchmove", onTouchMove, { passive: true });
-        window.addEventListener("touchend", onTouchEnd, { passive: true });
-        return () => {
-            if (rafId.current)
-                cancelAnimationFrame(rafId.current);
-            window.removeEventListener("wheel", onWheel);
-            window.removeEventListener("touchstart", onTouchStart);
-            window.removeEventListener("touchmove", onTouchMove);
-            window.removeEventListener("touchend", onTouchEnd);
-        };
-    }, [navigate]);
-    // Easing — accelerate into the window (feels like diving in)
-    const eased = progress * progress * (3 - 2 * progress); // smoothstep
-    const accel = Math.pow(progress, 1.15); // quick cinematic push-through
-    // The whole porthole scales up dramatically — like flying through it
-    const frameScale = lerp(1, 12, accel);
-    // The blue pane scales further inside the frame so blue fills everything first
-    const paneScale = lerp(1, 5.2, accel);
-    // Frame fades out as we pass through it
-    const frameOpacity = Math.max(0, 1 - Math.max(0, (progress - 0.22) / 0.28));
-    // Text disappears early
-    const textOpacity = Math.max(0, 1 - progress * 4.5);
-    // Background darkness lifts as blue takes over
-    const heroBgOpacity = Math.max(0, 1 - eased * 1.3);
-    // Section 2 starts revealing once we're inside the blue, with a slight zoom-out
-    const s2Progress = Math.max(0, Math.min(1, (progress - 0.24) / 0.28));
-    const section2Opacity = s2Progress;
-    const section2Scale = lerp(1.15, 1, s2Progress);
-    const next = () => setActive((a) => (a + 1) % TESTIMONIALS.length);
-    const prev = () => setActive((a) => (a - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
-    return (<motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }} className="auragate-root">
+  const navigate = useNavigate();
+  const [progress, setProgress] = useState(0);
+  const [active, setActive] = useState(0);
+  const scrollY = useRef(0);
+  const smoothed = useRef(0);
+  const rafId = useRef(null);
+  // Lock body scrolling while this route is mounted (sky uses custom wheel scrolling)
+  useEffect(() => {
+    const prevHtml = document.documentElement.style.overflow;
+    const prevBody = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.documentElement.style.overflow = prevHtml;
+      document.body.style.overflow = prevBody;
+    };
+  }, []);
+  useEffect(() => {
+    const tick = () => {
+      smoothed.current += (scrollY.current - smoothed.current) * 0.2;
+      const next = smoothed.current / SCROLL_RANGE;
+      setProgress((prev) => (Math.abs(prev - next) > 0.0005 ? next : prev));
+      rafId.current = requestAnimationFrame(tick);
+    };
+    rafId.current = requestAnimationFrame(tick);
+    const onWheel = (e) => {
+      const newScrollY = Math.max(0, Math.min(SCROLL_RANGE, scrollY.current + e.deltaY * 2.4));
+      if (newScrollY !== scrollY.current) {
+        e.preventDefault();
+        scrollY.current = newScrollY;
+      }
+    };
+    let touchStart = 0;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const onTouchStart = (e) => {
+      touchStart = e.touches[0].clientY;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    };
+    const onTouchMove = (e) => {
+      const dy = touchStart - e.touches[0].clientY;
+      touchStart = e.touches[0].clientY;
+      scrollY.current = Math.max(0, Math.min(SCROLL_RANGE, scrollY.current + dy * 3.4));
+    };
+    const onTouchEnd = (e) => {
+      const dX = e.changedTouches[0].clientX - touchStartX;
+      const dY = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dX) > 60 && Math.abs(dX) > Math.abs(dY)) {
+        navigate({ to: "/careerhub" });
+      }
+    };
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    return () => {
+      if (rafId.current) cancelAnimationFrame(rafId.current);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
+    };
+  }, [navigate]);
+  // Easing — accelerate into the window (feels like diving in)
+  const eased = progress * progress * (3 - 2 * progress); // smoothstep
+  const accel = Math.pow(progress, 1.15); // quick cinematic push-through
+  // The whole porthole scales up dramatically — like flying through it
+  const frameScale = lerp(1, 12, accel);
+  // The blue pane scales further inside the frame so blue fills everything first
+  const paneScale = lerp(1, 5.2, accel);
+  // Frame fades out as we pass through it
+  const frameOpacity = Math.max(0, 1 - Math.max(0, (progress - 0.22) / 0.28));
+  // Text disappears early
+  const textOpacity = Math.max(0, 1 - progress * 4.5);
+  // Background darkness lifts as blue takes over
+  const heroBgOpacity = Math.max(0, 1 - eased * 1.3);
+  // Section 2 starts revealing once we're inside the blue, with a slight zoom-out
+  const s2Progress = Math.max(0, Math.min(1, (progress - 0.24) / 0.28));
+  const section2Opacity = s2Progress;
+  const section2Scale = lerp(1.15, 1, s2Progress);
+  const next = () => setActive((a) => (a + 1) % TESTIMONIALS.length);
+  const prev = () => setActive((a) => (a - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.8 }}
+      className="auragate-root"
+    >
       <Navbar />
       {/* HERO */}
       <section className="hero" style={{ pointerEvents: progress > 0.85 ? "none" : "auto" }}>
-        <div className="hero-bg" style={{ opacity: heroBgOpacity }}/>
-        <div className="vignette" style={{ opacity: heroBgOpacity }}/>
+        <div className="hero-bg" style={{ opacity: heroBgOpacity }} />
+        <div className="vignette" style={{ opacity: heroBgOpacity }} />
 
         <div className="window-wrap">
-          <div className="window-frame" style={{
-            transform: `scale(${frameScale})`,
-            opacity: frameOpacity,
-        }}>
+          <div
+            className="window-frame"
+            style={{
+              transform: `scale(${frameScale})`,
+              opacity: frameOpacity,
+            }}
+          >
             <div className="window-inner">
-              <div className="window-pane" style={{ transform: `scale(${paneScale})` }}/>
+              <div className="window-pane" style={{ transform: `scale(${paneScale})` }} />
             </div>
           </div>
         </div>
@@ -171,28 +185,33 @@ function Index() {
           </h1>
         </div>
         <div className="scroll-cue" style={{ opacity: textOpacity }}>
-          <span>Scroll to begin your journey <span style={{ marginLeft: "6px" }}>↓</span></span>
+          <span>
+            Scroll to begin your journey <span style={{ marginLeft: "6px" }}>↓</span>
+          </span>
         </div>
       </section>
 
       {/* SECTION 2 */}
-      <section className="section-two" style={{
-            opacity: section2Opacity,
-            transform: `scale(${section2Scale})`,
-            pointerEvents: section2Opacity > 0.5 ? "auto" : "none",
-        }}>
-        <div className="clouds"/>
+      <section
+        className="section-two"
+        style={{
+          opacity: section2Opacity,
+          transform: `scale(${section2Scale})`,
+          pointerEvents: section2Opacity > 0.5 ? "auto" : "none",
+        }}
+      >
+        <div className="clouds" />
         <div className="carousel">
           {TESTIMONIALS.map((item, i) => {
             const offset = i - active;
-            const wrapped = offset > TESTIMONIALS.length / 2
+            const wrapped =
+              offset > TESTIMONIALS.length / 2
                 ? offset - TESTIMONIALS.length
                 : offset < -TESTIMONIALS.length / 2
-                    ? offset + TESTIMONIALS.length
-                    : offset;
+                  ? offset + TESTIMONIALS.length
+                  : offset;
             const abs = Math.abs(wrapped);
-            if (abs > 2)
-                return null;
+            if (abs > 2) return null;
             const isActive = wrapped === 0;
             // Semicircular arc layout — cards fan around a bottom pivot
             const radius = 520;
@@ -203,22 +222,32 @@ function Index() {
             const y = (1 - Math.cos(rad)) * radius * 0.35;
             const scale = isActive ? 1 : 0.82 - (abs - 1) * 0.08;
             const opacity = isActive ? 1 : abs === 1 ? 0.7 : 0.35;
-            return (<div key={i} className={`card ${isActive ? "active" : ""}`} style={{
-                    transform: `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${angle}deg) scale(${scale})`,
-                    zIndex: 10 - abs,
-                    opacity,
-                }}>
+            return (
+              <div
+                key={i}
+                className={`card ${isActive ? "active" : ""}`}
+                style={{
+                  transform: `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${angle}deg) scale(${scale})`,
+                  zIndex: 10 - abs,
+                  opacity,
+                }}
+              >
                 <div className="card-stage">{item.stage}</div>
-                <div className="card-image" style={{ backgroundImage: `url(${item.image})` }}/>
+                <div className="card-image" style={{ backgroundImage: `url(${item.image})` }} />
                 <h3 className="card-heading">{item.heading}</h3>
                 <p className="card-desc">{item.desc}</p>
-              </div>);
-        })}
+              </div>
+            );
+          })}
         </div>
 
         <div className="nav-buttons">
-          <button onClick={prev} aria-label="Previous">‹</button>
-          <button onClick={next} aria-label="Next">›</button>
+          <button onClick={prev} aria-label="Previous">
+            ‹
+          </button>
+          <button onClick={next} aria-label="Next">
+            ›
+          </button>
         </div>
       </section>
 
@@ -588,5 +617,6 @@ function Index() {
           .nav-buttons button { width: 54px; height: 54px; font-size: 26px; }
         }
       `}</style>
-    </motion.div>);
+    </motion.div>
+  );
 }
