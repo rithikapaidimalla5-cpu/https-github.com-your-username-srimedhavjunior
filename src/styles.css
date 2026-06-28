@@ -1,0 +1,367 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+
+  --shadow-glow: 0 30px 80px -30px color-mix(in oklab, var(--primary) 35%, transparent);
+  --shadow-soft: 0 10px 40px -10px color-mix(in oklab, var(--primary) 12%, transparent);
+  --shadow-elevated: 0 24px 60px -20px color-mix(in oklab, var(--primary) 25%, transparent);
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Brand: #1B293F */
+  --primary: oklch(0.26 0.045 254);
+  --primary-foreground: oklch(0.99 0.003 250);
+  --primary-soft: oklch(0.94 0.014 250);
+
+  --background: oklch(0.995 0.003 90);
+  --foreground: oklch(0.18 0.03 254);
+
+  --surface: oklch(0.985 0.005 80);
+  --surface-elevated: oklch(1 0 0);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.03 254);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.03 254);
+
+  --secondary: oklch(0.96 0.008 250);
+  --secondary-foreground: oklch(0.26 0.045 254);
+
+  --muted: oklch(0.96 0.006 250);
+  --muted-foreground: oklch(0.48 0.02 254);
+
+  --accent: oklch(0.94 0.018 250);
+  --accent-foreground: oklch(0.26 0.045 254);
+
+  --gold: oklch(0.78 0.12 78);
+
+  --destructive: oklch(0.58 0.22 25);
+  --destructive-foreground: oklch(0.99 0.003 250);
+
+  --border: oklch(0.91 0.008 250);
+  --input: oklch(0.91 0.008 250);
+  --ring: oklch(0.26 0.045 254);
+}
+
+.dark {
+  --background: oklch(0.16 0.03 254);
+  --foreground: oklch(0.98 0.003 250);
+  --card: oklch(0.22 0.035 254);
+  --card-foreground: oklch(0.98 0.003 250);
+  --popover: oklch(0.22 0.035 254);
+  --popover-foreground: oklch(0.98 0.003 250);
+  --primary: oklch(0.98 0.003 250);
+  --primary-foreground: oklch(0.22 0.035 254);
+  --secondary: oklch(0.28 0.035 254);
+  --secondary-foreground: oklch(0.98 0.003 250);
+  --muted: oklch(0.28 0.035 254);
+  --muted-foreground: oklch(0.7 0.02 254);
+  --accent: oklch(0.28 0.035 254);
+  --accent-foreground: oklch(0.98 0.003 250);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.6 0.03 254);
+  --surface: oklch(0.2 0.03 254);
+  --surface-elevated: oklch(0.24 0.035 254);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    font-weight: 400;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 85%, transparent);
+    color: var(--primary-foreground);
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  max-width: 80rem;
+  @media (min-width: 768px) { padding-inline: 2rem; }
+  @media (min-width: 1280px) { padding-inline: 3rem; }
+}
+
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--primary) 75%, transparent);
+}
+
+@utility glass-panel {
+  background: color-mix(in oklab, white 65%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid color-mix(in oklab, white 70%, transparent);
+}
+
+@utility glass-dark {
+  background: color-mix(in oklab, var(--primary) 78%, transparent);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid color-mix(in oklab, white 12%, transparent);
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility text-gradient-brand {
+  background-image: linear-gradient(135deg,
+    color-mix(in oklab, var(--primary-foreground) 96%, transparent) 0%,
+    color-mix(in oklab, var(--primary-foreground) 70%, transparent) 55%,
+    color-mix(in oklab, white 60%, var(--primary) 0%) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-ink {
+  background-image: linear-gradient(135deg,
+    var(--primary) 0%,
+    color-mix(in oklab, var(--primary) 70%, white) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-soft {
+  background-image: linear-gradient(135deg,
+    color-mix(in oklab, var(--primary-foreground) 95%, transparent) 0%,
+    color-mix(in oklab, var(--primary-foreground) 55%, transparent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@utility animate-marquee-left {
+  animation: marquee-left 50s linear infinite;
+}
+@utility animate-marquee-right {
+  animation: marquee-right 50s linear infinite;
+}
+
+/* ============================================================
+   CAREERHUB — CINEMATIC GLASS HERO (engineer route)
+   ============================================================ */
+@utility liquid-glass {
+  background: rgba(255, 255, 255, 0.01);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: none;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.45) 0%,
+      rgba(255, 255, 255, 0.15) 20%,
+      rgba(255, 255, 255, 0) 40%,
+      rgba(255, 255, 255, 0) 60%,
+      rgba(255, 255, 255, 0.15) 80%,
+      rgba(255, 255, 255, 0.45) 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+/* ============================================================
+   CAREERHUB — DREAM LAWYER JOURNEY (gold / noir theme)
+   ============================================================ */
+@theme inline {
+  --color-noir: #0a0706;
+  --color-walnut: #1a1310;
+  --color-gold: #d4af37;
+  --color-gold-soft: #f1d98a;
+}
+
+:root {
+  --noir: #0a0706;
+  --walnut: #1a1310;
+}
+
+.bg-noir { background-color: var(--noir); }
+
+.bg-hero-veil {
+  background:
+    radial-gradient(ellipse 70% 90% at 0% 50%, rgba(10,7,6,0.98) 0%, rgba(10,7,6,0.92) 35%, rgba(10,7,6,0.55) 55%, transparent 75%),
+    linear-gradient(90deg, rgba(10,7,6,0.85) 0%, rgba(26,19,16,0.4) 40%, transparent 60%);
+}
+
+.text-gold-gradient {
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  background: linear-gradient(135deg, #f7e9b8 0%, #d4af37 45%, #b08a2a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 0.005em;
+}
+
+.text-gold-soft { color: #f1d98a; }
+.text-gold { color: #d4af37; }
+
+/* Glassmorphism card for the lawyer route */
+.glass-card {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 1rem;
+  background: linear-gradient(180deg, rgba(28,20,16,0.6), rgba(12,9,7,0.6));
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  box-shadow:
+    0 30px 80px -20px rgba(0,0,0,0.7),
+    inset 0 1px 0 rgba(212,175,55,0.15),
+    0 0 60px -10px rgba(212,175,55,0.12);
+}
+
+/* Lawyer exam buttons */
+.exam-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.55rem 0.85rem;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(20,14,11,0.6), rgba(10,7,6,0.7));
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  box-shadow:
+    inset 0 0 18px rgba(212, 175, 55, 0.08),
+    0 0 18px rgba(212, 175, 55, 0.18),
+    0 8px 24px rgba(0,0,0,0.5);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.exam-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(241, 217, 138, 0.85);
+  box-shadow:
+    inset 0 0 24px rgba(212, 175, 55, 0.18),
+    0 0 32px rgba(212, 175, 55, 0.35),
+    0 12px 30px rgba(0,0,0,0.55);
+}
+
+.exam-shimmer {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: -40%;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(241,217,138,0.25), transparent);
+  transform: skewX(-20deg);
+  animation: shimmer 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.exam-btn:nth-child(2) .exam-shimmer { animation-delay: 0.7s; }
+.exam-btn:nth-child(3) .exam-shimmer { animation-delay: 1.4s; }
+.exam-btn:nth-child(4) .exam-shimmer { animation-delay: 2.1s; }
+.exam-btn:nth-child(5) .exam-shimmer { animation-delay: 2.8s; }
+
+@keyframes shimmer {
+  0% { left: -40%; }
+  60%, 100% { left: 130%; }
+}
+
+/* Floating dust particles for the lawyer route */
+.dust {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(241, 217, 138, 0.75);
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.8);
+  opacity: 0;
+  animation: dust-float linear infinite;
+}
+
+@keyframes dust-float {
+  0% { opacity: 0; transform: translateY(20px) translateX(0); }
+  20% { opacity: 1; }
+  80% { opacity: 0.6; }
+  100% { opacity: 0; transform: translateY(-120px) translateX(30px); }
+}
